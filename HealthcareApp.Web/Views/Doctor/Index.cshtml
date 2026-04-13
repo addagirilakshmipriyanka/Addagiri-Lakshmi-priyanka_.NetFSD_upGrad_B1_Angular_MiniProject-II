@@ -1,0 +1,58 @@
+﻿<div class="container mt-4">
+    <!-- Page header -->
+    <h2>Doctor Management</h2>
+
+    <!-- Top controls: Add Doctor button and Search form -->
+    <div class="d-flex justify-content-between mb-3">
+        <!-- Navigate to Add Doctor page -->
+        <a asp-action="Create" class="btn btn-primary">Add Doctor</a>
+
+        <!-- Search form -->
+        <form method="get" class="d-flex">
+            <!-- Input for searching doctors by Name or Specialization -->
+            <input type="text" name="search" class="form-control me-2"
+                   placeholder="Search by name or Specialization" />
+            <button class="btn btn-secondary">Search</button>
+            <a asp-action="Index" class="btn btn-danger ms-2">Reset</a>
+        </form>
+    </div>
+
+    <!-- Doctor table -->
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th> 
+                <th>Specialization</th> 
+                <th>Available Time</th> 
+                <th>Actions</th> 
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var d in Model)
+            {
+                <tr>
+                    <td>@d.DoctorId</td>
+                    <td>@d.Name</td>
+                    <td>@d.Specialization</td>
+                    <td>@d.AvailableTimeSlot</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@d.DoctorId"
+                           class="btn btn-sm btn-primary">Edit</a>
+
+                        <!-- Delete doctor link with confirmation -->
+                        <a asp-action="Delete" asp-route-id="@d.DoctorId"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure want to Delete Doctor')">
+                            Delete
+                        </a>
+                        <a asp-action="Details" asp-route-id="@d.DoctorId"
+                           class="btn btn-sm btn-success">Details</a>
+                    </td>
+                </tr>
+            }
+            
+        </tbody>
+    </table>
+</div>

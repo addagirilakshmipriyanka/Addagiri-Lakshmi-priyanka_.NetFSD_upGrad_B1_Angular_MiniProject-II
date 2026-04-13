@@ -1,0 +1,56 @@
+﻿@model HealthcareApp.BLL.DTOs.DoctorDto
+
+@{
+    // Page title for the browser and layout
+    ViewData["Title"] = "Add Doctor";
+}
+
+<div class="container d-flex justify-content-center mt-5">
+    <div class="card shadow p-4" style="width: 400px;">
+        <!-- Form header -->
+        <h4 class="text-center mb-3">Add Doctor</h4>
+
+        <!-- Add Doctor form -->
+        <form asp-action="Create" method="post">
+            <!-- Anti-forgery token for security -->
+            @Html.AntiForgeryToken()
+
+            <!-- Display summary of validation errors -->
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <!-- Doctor Name input -->
+            <div class="mb-2">
+                <label>Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <!-- Specialization dropdown -->
+            <div class="mb-2">
+                <label>Specialization</label>
+                <select asp-for="Specialization"
+                        class="form-control"
+                        asp-items="ViewBag.Specializations">
+                    <option value="">Select specialization</option>
+                </select>
+                <span asp-validation-for="Specialization" class="text-danger"></span>
+            </div>
+
+            <!-- Available Time input -->
+            <div class="mb-2">
+                <label>Available Time</label>
+                <input asp-for="AvailableTimeSlot" class="form-control" placeholder="02:00-15:00 (24 hours Time format)" />
+                <span asp-validation-for="AvailableTimeSlot" class="text-danger"></span>
+            </div>
+
+            <!-- Form buttons -->
+            <button class="btn btn-success w-100 mt-2">Save</button>
+            <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Include client-side validation scripts -->
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,18 @@
+﻿@model HealthcareApp.BLL.DTOs.DoctorDto
+
+<h2>Doctor Details</h2>
+
+<div class="card p-3">
+    <p><b>Doctor ID:</b>@Model.DoctorId</p>
+    <p><b>Doctor Name:</b> @Model.Name</p>
+
+    <p><b>Specialization:</b> @Model.Specialization</p>
+
+    <p><b>Available Time Slot:</b> @Model.AvailableTimeSlot</p>
+
+</div>
+
+<br />
+<a asp-action="Edit" asp-route-id="@Model.DoctorId" class="btn btn-warning">Edit</a>
+
+<a asp-action="Index" class="btn btn-primary">Back to List</a>

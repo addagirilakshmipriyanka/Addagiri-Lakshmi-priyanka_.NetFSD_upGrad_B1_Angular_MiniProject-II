@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Views\Appointment\Doctor\**" />
+    <Content Remove="Views\Appointment\Doctor\**" />
+    <EmbeddedResource Remove="Views\Appointment\Doctor\**" />
+    <None Remove="Views\Appointment\Doctor\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.5" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HealthcareApp.BLL\HealthcareApp.BLL.csproj" />
+    <ProjectReference Include="..\HealthcareApp.Entities\HealthcareApp.Entities.csproj" />
+  </ItemGroup>
+
+</Project>

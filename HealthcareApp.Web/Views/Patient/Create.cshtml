@@ -1,0 +1,76 @@
+﻿    
+@* @model HealthcareApp.Web.Models.PatientViewModel *@
+@model HealthcareApp.BLL.DTOs.PatientDto
+
+@{
+    // Set the page title for browser/tab
+    ViewData["Title"] = "Add Patient";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="height:80vh;">
+    <!-- Card container for form styling and layout -->
+    <div class="card p-4 shadow" style="width:400px;">
+
+        <!-- Form header -->
+        <h4 class="text-center">Add Patient</h4>
+
+        <!-- Add Patient form -->
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken() <!-- Protect against CSRF attacks -->
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <!-- Name input field -->
+            <div class="mb-2">
+                <input asp-for="Name" class="form-control mb-2" placeholder="Name" />
+                <!-- Display validation errors for Name -->
+                 <span asp-validation-for="Name" class="text-danger"></span> 
+            </div>
+
+            <!-- Age input field -->
+            <div class="mb-2">
+                <input asp-for="Age" type="number" class="form-control mb-2" placeholder="Age" />
+                <!-- Display validation errors for Age -->
+                 <span asp-validation-for="Age" class="text-danger"></span> 
+
+            </div>
+
+            <!-- Gender dropdown -->
+            <div class="mb-2">
+                <select asp-for="Gender" class="form-control">
+                    <option value="">Select Gender </option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <!-- Display validation errors for Gender -->
+                 <span asp-validation-for="Gender" class="text-danger"></span> 
+            </div>
+
+            <!-- Phone Number input -->
+            <input asp-for="PhoneNumber" class="form-control mb-2" placeholder="Phone" />
+            <!-- Display validation errors for PhoneNumber -->
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span> 
+
+            <!-- Email input -->
+            <input asp-for="Email" class="form-control mb-2" placeholder="Email" />
+            <!-- Display validation errors for Email -->
+            <span asp-validation-for="Email" class="text-danger"></span> 
+
+            <!-- Medical Notes textarea -->
+            <textarea asp-for="MedicalNotes" class="form-control mb-2" placeholder="Medical Notes"></textarea>
+            <!-- Optional field; no validation span required -->
+            <!-- Form buttons: Back and Save -->
+            <div class="d-flex justify-content-between mt-2">
+                <!-- Navigate back to the index/list page -->
+                <a asp-action="Index" class="btn btn-secondary">Back</a>
+                <!-- Submit the form to create a new patient -->
+                <button class="btn btn-success">Save</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Include client-side validation scripts for real-time feedback -->
+    <partial name="_ValidationScriptsPartial" />
+}

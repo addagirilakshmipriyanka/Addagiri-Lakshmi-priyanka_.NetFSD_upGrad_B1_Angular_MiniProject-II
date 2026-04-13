@@ -1,0 +1,67 @@
+﻿@model List<HealthcareApp.BLL.DTOs.PatientDto>
+<div class="container mt-4">
+    <!-- Page Title -->
+    <h2>Patient Management</h2>
+
+    <!-- Top controls: Add Patient button + Search form -->
+    <div class="d-flex justify-content-between mb-3">
+        <!-- Button to navigate to Create Patient page -->
+        <a asp-action="Create" class="btn btn-primary">Add Patient</a>
+
+        <!-- Search form to filter patients by Name or Phone -->
+        <form method="get" class="d-flex">
+            <input type="text" name="search" value="@Context.Request.Query["search"]"
+                   class="form-control me-2" placeholder="Search by Name or Phone" />
+            <button type="submit" class="btn btn-secondary">Search</button>
+            <!-- Reset button to clear the search and reload full list -->
+            <a asp-action="Index" class="btn btn-danger">Reset</a>
+        </form>
+    </div>
+
+    <!-- Patients Table -->
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Notes</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.PatientId</td>
+                    <td>@p.Name</td>
+                    <td>@p.Age</td>
+                    <td>@p.Gender</td>
+                    <td>@p.PhoneNumber</td>
+                    <td>@p.Email</td>
+                    <td>@p.MedicalNotes</td>
+                    <td>
+                        <!-- Edit button to navigate to Edit Patient page -->
+                        <a asp-action="Edit" asp-route-id="@p.PatientId"
+                           class="btn btn-sm btn-primary">Edit</a>
+
+                        <!-- Delete form with confirmation prompt -->
+                        <form asp-action="Delete" method="post" style="display:inline;">
+                            @Html.AntiForgeryToken() 
+                            <input type="hidden" name="id" value="@p.PatientId" />
+                            <button type="submit" class="btn btn-danger"
+                                    onclick="return confirm('Are you sure want to delete Patient')">
+                                Delete
+                            </button>
+                        </form>
+                        <a asp-action="Details" asp-route-id="@p.PatientId"
+                           class="btn btn-sm btn-success">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

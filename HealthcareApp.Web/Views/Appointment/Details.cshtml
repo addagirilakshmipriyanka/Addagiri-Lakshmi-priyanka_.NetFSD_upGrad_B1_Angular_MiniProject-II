@@ -1,0 +1,24 @@
+﻿@model HealthcareApp.BLL.DTOs.AppointmentDto
+
+<h2>Appointment Details</h2>
+
+<div class="card p-3">
+
+    <p><b>Appointment Id:</b> @Model.AppointmentId</p>
+
+    <p><b>Patient Id:</b> @Model.PatientId</p>
+
+    <p><b>Doctor Id:</b> @Model.DoctorId</p>
+
+    <p><b>Date:</b> @Model.Date?.ToString("yyyy-MM-dd")</p>
+
+    <p><b>Time Slot:</b> @Model.TimeSlot</p>
+
+    <p><b>Status:</b> @Model.Status</p>
+
+</div>
+
+<br />
+<a asp-action="Edit" asp-route-id="@Model.AppointmentId" class="btn btn-warning">Edit</a>
+
+<a asp-action="Index" class="btn btn-primary">Back to List</a>

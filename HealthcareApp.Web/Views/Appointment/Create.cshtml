@@ -1,0 +1,68 @@
+﻿@model HealthcareApp.Web.Models.AppointmentViewModel
+
+@{
+    ViewData["Title"] = "Add Appointment";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="height:80vh;">
+    <div class="card p-4 shadow" style="width:420px;">
+        <h4 class="text-center mb-3">Add Appointment</h4>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <!-- PATIENT -->
+            <div class="mb-2">
+                <label>Patient</label>
+                <select asp-for="Appointment.PatientId"
+                        asp-items="Model.Patients"
+                        class="form-control">
+                    <option value="">Select Patient</option>
+                </select>
+                <span asp-validation-for="Appointment.PatientId" class="text-danger"></span>
+            </div>
+
+            <!-- DOCTOR -->
+            <div class="mb-2">
+                <label>Doctor</label>
+                <select asp-for="Appointment.DoctorId"
+                        asp-items="Model.Doctors"
+                        class="form-control">
+                    <option value="">Select Doctor</option>
+                </select>
+                <span asp-validation-for="Appointment.DoctorId" class="text-danger"></span>
+            </div>
+
+            <!-- DATE -->
+            <div class="mb-2">
+                <label>Date</label>
+                <input asp-for="Appointment.Date" type="date" class="form-control" />
+                <span asp-validation-for="Appointment.Date" class="text-danger"></span>
+            </div>
+
+            <!-- TIME -->
+            <div class="mb-2">
+                <label>Time Slot</label>
+                <input asp-for="Appointment.TimeSlot"
+                       class="form-control"
+                       placeholder="13:00-14:00" />
+                <span asp-validation-for="Appointment.TimeSlot" class="text-danger"></span>
+            </div>
+
+            <!-- STATUS (ENUM FIX) -->
+            <div class="mb-2">
+                <label>Status</label>
+                <select asp-for="Appointment.Status"
+                        asp-items="Html.GetEnumSelectList<HealthcareApp.Entities.AppointmentStatus>()"
+                        class="form-control">
+                </select>
+                <span asp-validation-for="Appointment.Status" class="text-danger"></span>
+            </div>
+
+            <button class="btn btn-success w-100">Save</button>
+            <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Cancel</a>
+        </form>
+    </div>
+</div>
