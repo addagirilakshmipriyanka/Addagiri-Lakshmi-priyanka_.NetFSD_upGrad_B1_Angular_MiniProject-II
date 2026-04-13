@@ -1,0 +1,76 @@
+﻿@model HealthcareApp.Web.Models.AppointmentViewModel
+<div class="container mt-4">
+    <h2>Appointment Management</h2>
+
+    <!-- Filter + Add -->
+    <div class="d-flex justify-content-between mb-3">
+        <a asp-action="Create" class="btn btn-primary">Add Appointment</a>
+
+        <form method="get" class="d-flex gap-2">
+
+            <input type="date" name="date"
+                   value="@(Model.FilterDate?.ToString("yyyy-MM-dd"))"
+                   class="form-control" />
+
+            <select name="status" class="form-control">
+                <option value="">All Status</option>
+                @foreach (var s in Model.Statuses)
+                {
+                    <option value="@s.Value"
+                            selected="@(Model.FilterStatus == s.Value ? "selected" : null)">
+                        @s.Text
+                    </option>
+                }
+            </select>
+
+            <button type="submit" class="btn btn-secondary">Filter</button>
+            <a asp-action="Index" class="btn btn-danger">Reset</a>
+        </form>
+    </div>
+
+    <!-- Table -->
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient Id</th>
+                <th>Doctor Id</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model.Appointments != null && Model.Appointments.Any())
+            {
+                @foreach (var a in Model.Appointments)
+                {
+                    <tr>
+                        <td>@a.PatientId</td>
+                        <td>@a.DoctorId</td>
+                        <td>@a.Date</td>
+                        <td>@a.TimeSlot</td>
+                        <td>@a.Status</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@a.AppointmentId"
+                               class="btn btn-sm btn-primary">Edit</a>
+
+                            <form asp-action="Delete" method="post" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@a.AppointmentId" />
+                                <button type="submit" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Are you sure want to delete Appointment')">
+                                    Delete
+                                </button>
+                            </form>
+                            <a asp-action="Details" asp-route-id="@a.AppointmentId"
+                               class="btn btn-sm btn-success">Details</a>
+                        </td>
+                    </tr>
+                }
+            }
+           
+        </tbody>
+    </table>
+</div>

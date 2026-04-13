@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="home-container">
+
+    <!-- Moving Text -->
+    <div class="text-center mt-2">
+        <div class="scroll-text">
+            Healthcare Appointment & Patient Management System
+        </div>
+    </div>
+
+    <!-- Full Screen Image -->
+    <div class="image-container">
+        <img src="~/assets/images/1.jpg" alt="Healthcare Image" />
+    </div>
+
+</div>
+
+<style>
+    /* FULL PAGE CONTROL */
+    .home-container {
+        height: calc(100vh - 140px); /* adjust based on navbar + footer height */
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* IMAGE CONTAINER */
+    .image-container {
+        flex-grow: 1;
+        overflow: hidden;
+    }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+
+    /* MOVING TEXT */
+    .scroll-text {
+        display: inline-block;
+        white-space: nowrap;
+        font-size: 30px;
+        font-weight: bold;
+        color: #0d6efd;
+        animation: scroll-left 10s linear infinite;
+    }
+
+    /* Keyframes for scrolling */
+    @@keyframes scroll-left {
+        0% {
+            transform: translateX(100%);
+        }
+
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+</style>

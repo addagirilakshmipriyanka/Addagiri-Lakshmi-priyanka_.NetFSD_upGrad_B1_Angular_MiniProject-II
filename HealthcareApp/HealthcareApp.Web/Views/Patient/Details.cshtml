@@ -1,0 +1,26 @@
+﻿@* @model HealthcareApp.Web.Models.PatientViewModel  *@
+@model HealthcareApp.BLL.DTOs.PatientDto
+
+<h2>Patient Details</h2>
+
+<div class="card p-3">
+    <p><b>PatientID :</b>@Model.PatientId</p>
+    <p><b>Name:</b> @Model.Name</p>
+
+    <p><b>Age:</b> @Model.Age</p>
+
+    <p><b>Gender:</b> @Model.Gender</p>
+
+    <p><b>Phone Number:</b> @Model.PhoneNumber</p>
+
+    <p><b>Email:</b> @Model.Email</p>
+
+    <p><b>Medical Notes:</b> @Model.MedicalNotes</p>
+
+</div>
+
+<br />
+<a asp-action="Edit" asp-route-id="@Model.PatientId" class="btn btn-warning">Edit</a>
+
+
+<a asp-action="Index" class="btn btn-primary">Back to List</a>

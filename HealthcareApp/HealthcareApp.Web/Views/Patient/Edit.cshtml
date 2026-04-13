@@ -1,0 +1,91 @@
+﻿@* @model HealthcareApp.Web.Models.PatientViewModel *@
+@model HealthcareApp.BLL.DTOs.PatientDto
+
+@{
+    // Set the page title
+    ViewData["Title"] = "Edit Patient";
+}
+
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+    <!-- Card container for the form -->
+    <div class="card shadow p-4" style="width: 380px; border-radius: 12px;">
+
+        <!-- Form header -->
+        <h4 class="text-center mb-3">Edit Patient</h4>
+
+        <!-- Edit Patient form -->
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken() <!-- Protect against CSRF attacks -->
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <!-- Hidden field for PatientId (primary key) -->
+            <input type="hidden" asp-for="PatientId" />
+
+            <!-- Name field -->
+            <div class="mb-2">
+                <label>Name</label>
+                <input asp-for="Name" class="form-control" />
+                <!-- Display validation message for Name -->
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <!-- Age field -->
+            <div class="mb-2">
+                <label>Age</label>
+                <input asp-for="Age" type="number" class="form-control" />
+                <!-- Display validation message for Age -->
+                <span asp-validation-for="Age" class="text-danger"></span>
+            </div>
+
+            <!-- Gender dropdown -->
+            <div class="mb-2">
+                <label>Gender</label>
+                <select asp-for="Gender" class="form-control">
+                    <option value="">Select Gender </option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <!-- Display validation message for Gender -->
+                <span asp-validation-for="Gender" class="text-danger"></span>
+            </div>
+
+            <!-- Phone Number field -->
+            <div class="mb-2">
+                <label>PhoneNumber"</label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <!-- Display validation message for PhoneNumber -->
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <!-- Email field -->
+            <div class="mb-2">
+                <label>Email</label>
+                <input asp-for="Email" class="form-control" />
+                <!-- Display validation message for Email -->
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <!-- Medical Notes field -->
+            <div class="mb-2">
+                <label>MedicalNotes</label>
+                <textarea asp-for="MedicalNotes" class="form-control"></textarea>
+                <!-- Optional field; no validation span required -->
+            </div>
+
+            <!-- Form buttons: Back and Update -->
+            <div class="d-flex justify-content-between mt-3">
+                <!-- Navigate back to the index/list page -->
+                <a asp-action="Index" class="btn btn-secondary">Back</a>
+                <!-- Submit the form to update patient -->
+                <button class="btn btn-success">Update</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Include client-side validation scripts -->
+    <partial name="_ValidationScriptsPartial" />
+}
